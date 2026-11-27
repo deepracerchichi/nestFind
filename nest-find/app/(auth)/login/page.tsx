@@ -61,14 +61,14 @@ export default function LoginPage() {
       </div>
 
       {/* Form side */}
-      <div className="flex flex-1 items-center justify-center p-8 bg-background">
+      <div className="flex flex-1 items-center justify-center px-5 py-10 sm:p-8 bg-background">
         <div className="w-full max-w-sm">
           <Image 
              src="/navLogo.png"
               alt="logo"
               width={80}
               height={32}
-              className="h-12 w-70 mb-6 "
+              className="h-12 w-auto mb-6 "
           />
           <h1 className="text-3xl  mb-1">Sign In</h1>
           <p className="text-sm text-muted-foreground mb-6">

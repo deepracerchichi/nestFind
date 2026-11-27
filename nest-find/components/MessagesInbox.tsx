@@ -62,7 +62,7 @@ export default function MessagesInbox({ basePath }: { basePath: string }) {
                             <Link
                                 key={conversation._id}
                                 href={`${basePath}/${conversation._id}`}
-                                className="bg-background flex items-center gap-4 rounded-2xl p-4 hover:shadow-accent hover:-translate-y-1 transition-colors mt-3"
+                                className="bg-background flex items-center gap-3 sm:gap-4 rounded-2xl p-3 sm:p-4 hover:shadow-accent hover:-translate-y-1 transition-colors mt-3"
                             >
                                 <div className="h-11 w-11 rounded-full bg-primary text-primary-foreground font-semibold flex items-center justify-center shrink-0">
                                     {otherPerson?.username.charAt(0).toUpperCase()}

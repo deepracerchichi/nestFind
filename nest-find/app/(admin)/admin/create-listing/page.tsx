@@ -53,7 +53,7 @@ export default function CreateListingPage() {
     return (
         <div className="min-h-screen flex flex-col">
             <div className="h-24 bg-background" />
-            <div className="bg-foreground flex-1 px-6 md:px-14 pt-8 pb-24">
+            <div className="bg-foreground flex-1 px-4 sm:px-8 lg:px-14 pt-6 sm:pt-8 pb-24">
                 <div className="max-w-3xl mx-auto">
                     <Link
                         href="/admin/listings"

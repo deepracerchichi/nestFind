@@ -90,9 +90,9 @@ export default function ListingDetailPage() {
 
     if (!listing) {
         return (
-            <div className="max-w-7xl mx-auto px-6 md:px-14 pt-15 pb-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 pt-20 sm:pt-24 pb-16">
                 <div className="flex flex-col lg:flex-row gap-8 animate-pulse">
-                    <div className="lg:w-2/3">
+                    <div className="min-w-0 lg:w-2/3">
                         <div className="aspect-video rounded-2xl bg-muted" />
                     </div>
                     <div className="lg:w-1/3 space-y-6">
@@ -109,7 +109,7 @@ export default function ListingDetailPage() {
     const validImages = listing.images.filter(Boolean);
 
     return (
-        <div className="max-w-7xl mx-auto px-6 md:px-14 pt-15 pb-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 pt-20 sm:pt-24 pb-16">
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm font-other mb-6">
                 <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">
                     Home
@@ -129,14 +129,14 @@ export default function ListingDetailPage() {
             </nav>
             <div className="flex flex-col lg:flex-row gap-8">
             {/* Image Gallery */}
-            <div className="lg:w-2/3">
+            <div className="min-w-0 lg:w-2/3">
                 <div className="relative aspect-video rounded-2xl overflow-hidden">
                     {validImages[activeImage] ? (
                         <Image
                             src={validImages[activeImage]}
                             alt={listing.title}
                             fill
-                            className=""
+                            className="object-cover"
                         />
                     ) : (
                         <div className="w-full h-full flex items-center justify-center bg-muted">
@@ -146,9 +146,9 @@ export default function ListingDetailPage() {
                 </div>
 
                 {validImages.length > 1 && (
-                    <div className="flex gap-3 mt-4">
+                    <div className="flex gap-3 mt-4 overflow-x-auto pb-2">
                         {validImages.map((img, idx) => (
-                            <button key={idx} onClick={() => setActiveImage(idx)}>
+                            <button key={idx} className="shrink-0" onClick={() => setActiveImage(idx)}>
                                 <div className={`relative h-16 w-24 rounded-md overflow-hidden border-2
                                 ${activeImage === idx ? "border-primary" : "border-transparent"}
                                 `}>
@@ -168,9 +168,9 @@ export default function ListingDetailPage() {
             {/* Details */}
             <div className="lg:w-1/3 space-y-6">
                 <div className="flex items-start justify-between gap-4">
-                    <div>
-                        <div className="flex items-center gap-2">
-                            <h1 className="text-2xl font-bold">{listing.title}</h1>
+                    <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <h1 className="text-2xl font-bold wrap-anywhere">{listing.title}</h1>
                             {listing.verificationStatus === "verified" && (
                                 <span className="flex items-center gap-1 text-xs font-other font-semibold px-2.5 py-1 rounded-full bg-primary/10 text-primary shrink-0">
                                     <BadgeCheck size={14} /> Verified
@@ -196,15 +196,15 @@ export default function ListingDetailPage() {
                 </div>
 
                 {/* Price + facts + contact */}
-                <div className="bg-foreground rounded-2xl p-6 space-y-5 sticky top-24">
-                    <p className="text-3xl text-background font-bold">
+                <div className="bg-foreground rounded-2xl p-5 sm:p-6 space-y-5">
+                    <p className="text-2xl sm:text-3xl text-background font-bold">
                         {formatPrice(listing.price, listing.currency)}
                         <span className="text-sm font-other font-normal text-background">
                             /{listing.priceType.replace("per ", "")}
                         </span>
                     </p>
 
-                    <div className="flex items-center gap-4 font-other border-y border-border py-4">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-other border-y border-border py-4">
                         <span className="flex items-center gap-1.5 text-sm text-background">
                             <BedDouble size={18} className="text-primary" /> {listing.bedrooms} Bedrooms
                         </span>
@@ -245,7 +245,7 @@ export default function ListingDetailPage() {
 
                 <div>
                     <h2 className="uppercase font-other text-sm text-muted-foreground mb-2">Description</h2>
-                    <p className="text-sm leading-relaxed text-foreground/80">{listing.description}</p>
+                    <p className="text-sm leading-relaxed text-foreground/80 wrap-anywhere">{listing.description}</p>
                 </div>
 
                 {listing.amenities.length > 0 && (
@@ -272,7 +272,7 @@ export default function ListingDetailPage() {
 
             {isReportModalOpen && (
                 <div
-                    className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-6"
+                    className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 sm:p-6"
                     onClick={() => setIsReportModalOpen(false)}
                 >
                     <div

@@ -97,9 +97,10 @@ export default function ListingsPage() {
         <div className="min-h-screen">
 
             {/* Page Header */}
-            <section className="bg-foreground pt-28 pb-12 px-14">
+            <div className="h-16 bg-background" />
+            <section className="bg-foreground py-8 sm:py-12 px-5 sm:px-8 lg:px-14">
                 <h2 className="uppercase font-other text-background text-xl md:text-2xl">Browse</h2>
-                <h1 className="text-background text-4xl md:text-5xl font-bold leading-tight mt-1">
+                <h1 className="text-background text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mt-1">
                     Find Your <span className="text-primary glow-text">Next Home</span>
                 </h1>
                 {!loading && (
@@ -110,10 +111,10 @@ export default function ListingsPage() {
             </section>
 
             {/* Sticky Filter Bar */}
-            <div className=" top-16 z-30 bg-background/80 backdrop-blur-md border-b border-border px-6 md:px-14 py-4">
+            <div className=" top-16 z-30 bg-background/80 backdrop-blur-md border-b border-border px-4 sm:px-8 lg:px-14 py-4">
                 <div className="flex flex-wrap gap-3 items-center max-w-5xl">
 
-                    <div className="glass flex items-center gap-2 rounded-full px-4 py-2 flex-1 min-w-40">
+                    <div className="glass flex items-center gap-2 rounded-full px-4 py-2 basis-full sm:basis-0 flex-1 min-w-40">
                         <Search size={14} className="text-muted-foreground shrink-0" />
                         <input
                             type="text"
@@ -152,7 +153,7 @@ export default function ListingsPage() {
                     </Select.Root>
 
 
-                    <div className="glass flex items-center gap-1 rounded-full pl-2 pr-4 py-2">
+                    <div className="glass flex flex-1 sm:flex-none items-center gap-1 rounded-full pl-3 sm:pl-2 pr-4 py-2">
                         <Select.Root
                             items={CURRENCIES.map((c) => ({ value: c.code, label: c.code }))}
                             value={currency}
@@ -188,13 +189,13 @@ export default function ListingsPage() {
                             placeholder="Max price"
                             value={maxPrice}
                             onChange={(e) => setMaxPrice(e.target.value)}
-                            className="bg-transparent outline-none text-sm w-24 placeholder:text-muted-foreground"
+                            className="bg-transparent outline-none text-sm w-full min-w-0 sm:w-24 placeholder:text-muted-foreground"
                         />
                     </div>
 
                     <button
                         onClick={() => void loadListings()}
-                        className="bg-primary text-primary-foreground rounded-full px-5 py-2 text-sm font-other flex items-center gap-2 hover:opacity-90 transition-opacity"
+                        className="bg-primary text-primary-foreground rounded-full px-5 py-2 text-sm font-other flex flex-1 sm:flex-none items-center justify-center gap-2 hover:opacity-90 transition-opacity"
                     >
                         <Search size={14} /> Search
                     </button>
@@ -209,9 +210,9 @@ export default function ListingsPage() {
             </div>
 
             {/* Results */}
-            <section className="px-6 md:px-14 py-10 bg-foreground">
+            <section className="px-4 sm:px-8 lg:px-14 py-8 sm:py-10 bg-foreground">
                 {loading ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
                         {[...Array(6)].map((_, i) => (
                             <div key={i} className="glass rounded-2xl overflow-hidden animate-pulse">
                                 <div className="aspect-video bg-muted" />
@@ -240,7 +241,7 @@ export default function ListingsPage() {
                         <p className="font-other text-muted-foreground text-sm mb-6">
                             Showing {listings.length} {listings.length === 1 ? "result" : "results"}
                         </p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
                             {listings.map((listing) => (
                                 <ListingCard listing={listing} key={listing._id} />
                             ))}

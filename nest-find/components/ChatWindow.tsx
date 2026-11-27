@@ -95,13 +95,13 @@ export default function ChatWindow({ backHref }: { backHref: string }) {
             </Link>
 
             <div className="mb-4">
-                <h1 className="text-xl font-bold text-background">{otherPerson?.username ?? "Conversation"}</h1>
+                <h1 className="text-xl font-bold text-background wrap-anywhere">{otherPerson?.username ?? "Conversation"}</h1>
                 {conversation?.listing && (
                     <p className="text-xs text-primary">Re: {conversation.listing.title}</p>
                 )}
             </div>
 
-            <div className="h-[60vh] overflow-y-auto glass rounded-2xl p-4 space-y-3 mb-4">
+            <div className="h-[60dvh] overflow-y-auto glass rounded-2xl p-3 sm:p-4 space-y-3 mb-4">
                 {messages.length === 0 ? (
                     <p className="text-center text-muted-foreground text-sm py-10">
                         No messages yet - say hello.
@@ -112,7 +112,7 @@ export default function ChatWindow({ backHref }: { backHref: string }) {
                         return (
                             <div key={message._id} className={`flex ${isMine ? "justify-end" : "justify-start"}`}>
                                 <div
-                                    className={`max-w-[75%] rounded-2xl px-4 py-2 text-sm ${
+                                    className={`max-w-[85%] sm:max-w-[75%] wrap-anywhere rounded-2xl px-4 py-2 text-sm ${
                                         isMine
                                             ? "bg-primary text-primary-foreground"
                                             : "bg-background border border-border"
@@ -136,7 +136,7 @@ export default function ChatWindow({ backHref }: { backHref: string }) {
                     value={text}
                     onChange={(e) => setText(e.target.value)}
                     placeholder="Type a message..."
-                    className="flex-1 bg-background border border-border rounded-full px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="flex-1 min-w-0 bg-background border border-border rounded-full px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
                 <button
                     type="submit"

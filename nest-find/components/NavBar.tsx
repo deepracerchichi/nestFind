@@ -53,7 +53,7 @@ export const NavBar= () => {
    
     return (
         <header className={`fixed top-0 left-0 transition-colors right-0 z-50 duration-300 ${isScrolled ? "glass" : "bg-transparent"}`}>
-            <nav className="mx-auto max-w-7xl flex items-center justify-between px-6 h-16">
+            <nav className="mx-auto max-w-7xl flex items-center justify-between px-4 sm:px-6 h-16">
                 <Link href="/" className="flex shrink-0">
                     <Image src="/navLogo.png" alt="logo" width={80} height={32} className="h-8 w-auto"/>
                 </Link>
@@ -150,7 +150,9 @@ export const NavBar= () => {
 
                 {/* Mobile Menu*/}
                 <button
-                    className="md:hidden p-2 text-foreground"
+                    className="md:hidden p-2 -mr-2 text-foreground"
+                    aria-label={isMobile ? "Close menu" : "Open menu"}
+                    aria-expanded={isMobile}
                     onClick={()=>setIsMobile(!isMobile) }
                 >
                     {isMobile ? <XIcon size={26} /> : <MenuIcon size={26} /> }
@@ -161,12 +163,12 @@ export const NavBar= () => {
 
             {/* Mobile Menu*/}
             {isMobile && (
-                <div className="md:hidden bg-foreground ">
-                    <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
+                <div className="md:hidden bg-foreground max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-b-3xl shadow-xl">
+                    <div className="container mx-auto px-6 py-4 flex flex-col gap-1">
                         <Link
                             href="/listings"
                             onClick={()=> setIsMobile(false)}
-                            className="text-lg text-muted-foreground hover:text-background py-2"
+                            className="text-lg text-background py-2"
                         >
                             Browse Listings
                         </Link>

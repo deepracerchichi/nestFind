@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/api/:path*",
-        destination: "https://nestfind-production-312f.up.railway.app/api/:path*",
+        destination: "https://nestfind.duckdns.org/api/:path*",
       },
     ];
 },

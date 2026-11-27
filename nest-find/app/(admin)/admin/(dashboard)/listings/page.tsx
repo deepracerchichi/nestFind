@@ -76,7 +76,7 @@ export default function MyListingsPage() {
             <h1 className="text-lg font-semibold text-background mb-6">My listings</h1>
 
             {loading ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
                     {[...Array(6)].map((_, i) => (
                         <div key={i} className="glass rounded-2xl overflow-hidden animate-pulse">
                             <div className="aspect-video bg-muted" />
@@ -103,12 +103,12 @@ export default function MyListingsPage() {
                     </Link>
                 </div>
             ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
                     {myListings.map((listing) => (
                         <div key={listing._id}>
                             <div className="relative">
                                 <span
-                                    className={`absolute top-3 left-3 z-10 text-xs font-semibold uppercase tracking-wide px-3 py-1 rounded-full ${
+                                    className={`absolute top-12 left-3 z-10 text-xs font-semibold uppercase tracking-wide px-3 py-1 rounded-full ${
                                         listing.isAvailable
                                             ? "bg-green-100 text-green-700"
                                             : "bg-amber-100 text-amber-700"
@@ -119,24 +119,24 @@ export default function MyListingsPage() {
                                 <ListingCard listing={listing} />
                             </div>
 
-                            <div className="flex gap-2 mt-3">
+                            <div className="flex flex-wrap gap-2 mt-3">
                                 <Link
                                     href={`/admin/listings/${listing._id}/edit`}
-                                    className="flex-1 flex items-center justify-center gap-1.5 bg-background text-foreground rounded-full py-2 text-xs font-medium  transition-colors"
+                                    className="flex-1 whitespace-nowrap px-3 flex items-center justify-center gap-1.5 bg-background text-foreground rounded-full py-2 text-xs font-medium  transition-colors"
                                 >
                                     <Pencil size={13} /> Edit
                                 </Link>
                                 <button
                                     disabled={busyId === listing._id}
                                     onClick={() => void handleToggleAvailability(listing)}
-                                    className="flex-1 border border-white/15 text-foreground rounded-full py-2 text-xs font-medium  transition-colors bg-background disabled:opacity-50"
+                                    className="flex-1 whitespace-nowrap px-3 border border-white/15 text-foreground rounded-full py-2 text-xs font-medium  transition-colors bg-background disabled:opacity-50"
                                 >
                                     {listing.isAvailable ? "Mark unavailable" : "Mark available"}
                                 </button>
                                 <button
                                     disabled={busyId === listing._id}
                                     onClick={() => void handleDelete(listing)}
-                                    className="flex-1 flex items-center justify-center gap-1.5 bg-background border border-destructive/40 text-destructive rounded-full py-2 text-xs font-medium hover:bg-destructive/10 transition-colors disabled:opacity-50"
+                                    className="flex-1 whitespace-nowrap px-3 flex items-center justify-center gap-1.5 bg-background border border-destructive/40 text-destructive rounded-full py-2 text-xs font-medium hover:bg-destructive/10 transition-colors disabled:opacity-50"
                                 >
                                     <Trash2 size={13} /> Delete
                                 </button>

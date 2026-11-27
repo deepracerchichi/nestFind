@@ -16,7 +16,7 @@ export default function AdminTabs() {
 
     return (
         <div className="flex items-center justify-between gap-4 flex-wrap">
-            <nav className="inline-flex bg-foreground rounded-full p-1 gap-1">
+            <nav className="inline-flex max-w-full overflow-x-auto bg-foreground rounded-full p-1 gap-1">
                 {TABS.map((tab) => {
                     // Messages has its own nested /[id] route for individual chats,
                     // so it stays "active" while viewing any conversation too.
@@ -28,7 +28,7 @@ export default function AdminTabs() {
                         <Link
                             key={tab.href}
                             href={tab.href}
-                            className={`flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-medium transition-colors ${
+                            className={`flex items-center gap-1.5 shrink-0 whitespace-nowrap px-3 sm:px-5 py-2 rounded-full text-sm font-medium transition-colors ${
                                 isActive
                                     ? "bg-primary text-primary-foreground"
                                     : "text-muted-foreground hover:text-background"

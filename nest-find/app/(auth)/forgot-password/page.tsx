@@ -22,7 +22,7 @@ export default function ForgotPasswordPage() {
     };
 
     return (
-        <div className="flex min-h-screen items-center justify-center p-8">
+        <div className="flex w-full min-h-screen items-center justify-center px-5 py-10 sm:p-8">
             <div className="w-full max-w-sm">
                 <h1 className="text-3xl mb-1">Reset your password</h1>
                 <p className="text-sm text-muted-foreground mb-6">

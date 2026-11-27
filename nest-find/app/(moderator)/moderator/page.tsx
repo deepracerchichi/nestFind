@@ -59,20 +59,20 @@ export default function ModeratorQueuePage() {
     return (
         <div className="min-h-screen flex flex-col">
             <div className="h-24 bg-background" />
-            <div className="bg-foreground flex-1 px-6 md:px-14 pt-8 pb-24">
+            <div className="bg-foreground flex-1 px-4 sm:px-8 lg:px-14 pt-6 sm:pt-8 pb-24">
                 <div className="max-w-6xl mx-auto">
                     <div className="mb-8">
                         <ModeratorTabs />
                     </div>
 
                     {/* Hero */}
-                    <div className="bg-background rounded-3xl p-8 flex items-center gap-4 mb-6 animate-fade-in">
+                    <div className="bg-background rounded-3xl p-5 sm:p-8 flex items-center gap-3 sm:gap-4 mb-6 animate-fade-in">
                         <div className="h-14 w-14 rounded-full bg-primary text-primary-foreground font-semibold text-xl flex items-center justify-center shrink-0">
                             {user?.username.charAt(0).toUpperCase()}
                         </div>
-                        <div>
+                        <div className="min-w-0">
                             <p className="uppercase font-other text-xs tracking-wide text-muted-foreground mb-1">Moderator Dashboard</p>
-                            <h1 className="text-2xl md:text-3xl font-bold leading-tight">
+                            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold leading-tight wrap-anywhere">
                                 Welcome back, <span className="text-primary glow-text">{user?.username}</span>
                             </h1>
                         </div>
@@ -112,10 +112,10 @@ export default function ModeratorQueuePage() {
                     ) : (
                         <div className="space-y-5">
                             {pending.map((listing) => (
-                                <div key={listing._id} className="bg-background rounded-2xl p-5 space-y-3">
-                                    <div className="flex items-start justify-between gap-4">
+                                <div key={listing._id} className="bg-background rounded-2xl p-4 sm:p-5 space-y-3 wrap-anywhere">
+                                    <div className="flex flex-col sm:flex-row items-start justify-between gap-2 sm:gap-4">
                                         <div>
-                                            <h3 className="text-2xl text-foreground">{listing.title}</h3>
+                                            <h3 className="text-xl sm:text-2xl text-foreground">{listing.title}</h3>
                                             <p className="text-xs text-muted-foreground">
                                                 {listing.location.address}, {listing.location.city}, {listing.location.state}
                                             </p>
@@ -149,14 +149,14 @@ export default function ModeratorQueuePage() {
                                         <button
                                             disabled={busyId === listing._id}
                                             onClick={() => void handleDecision(listing, "verified")}
-                                            className="flex-1 bg-primary text-primary-foreground rounded-full py-2 text-xs font-medium disabled:opacity-50"
+                                            className="flex-1 bg-primary text-primary-foreground rounded-full py-2.5 sm:py-2 text-xs font-medium disabled:opacity-50"
                                         >
                                             Approve
                                         </button>
                                         <button
                                             disabled={busyId === listing._id}
                                             onClick={() => void handleDecision(listing, "rejected")}
-                                            className="flex-1 border border-destructive/40 text-destructive rounded-full py-2 text-xs font-medium disabled:opacity-50"
+                                            className="flex-1 border border-destructive/40 text-destructive rounded-full py-2.5 sm:py-2 text-xs font-medium disabled:opacity-50"
                                         >
                                             Reject
                                         </button>

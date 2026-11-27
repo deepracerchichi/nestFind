@@ -34,7 +34,7 @@ export default function ConfirmEMailChange() {
     }, [token, refresh])
 
     return (
-        <div className="flex min-h-screen items-center justify-center p-8">
+        <div className="flex w-full min-h-screen items-center justify-center px-5 py-10 sm:p-8">
             <div className="max-w-sm text-center">
                 {status === "loading" && <p>Confirming your email...</p>}
                 {status === "success" && (

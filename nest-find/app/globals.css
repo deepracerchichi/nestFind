@@ -198,3 +198,13 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);}
+
+/* iOS Safari zooms in on focused fields with text under 16px.
+   Left outside @layer so it wins over utilities such as text-sm. */
+@media (max-width: 639px) {
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+}

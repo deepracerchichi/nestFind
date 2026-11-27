@@ -49,7 +49,7 @@ export default function SavedListingsPage() {
             <h1 className="text-lg font-semibold text-background mb-6">Saved listings</h1>
 
             {loading ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
                     {[...Array(6)].map((_, i) => (
                         <div key={i} className="glass rounded-2xl overflow-hidden animate-pulse">
                             <div className="aspect-video bg-muted" />
@@ -76,13 +76,13 @@ export default function SavedListingsPage() {
                     </Link>
                 </div>
             ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
                     {savedListings.map((listing) => (
                         <div className="relative" key={listing._id}>
                             <button
                                 onClick={() => void handleUnsave(listing._id)}
                                 aria-label="Remove from saved listings"
-                                className="absolute top-3 left-3 z-10 h-8 w-8 rounded-full glass-strong flex items-center justify-center text-primary hover:scale-110 transition-transform"
+                                className="absolute top-12 left-3 z-10 h-8 w-8 rounded-full glass-strong flex items-center justify-center text-primary hover:scale-110 transition-transform"
                             >
                                 <Heart size={15} fill="currentColor" />
                             </button>

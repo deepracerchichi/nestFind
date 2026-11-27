@@ -71,10 +71,10 @@ export default function AccountSettingsPage() {
     };
 
     return (
-        <div className="min-h-screen pt-24 px-6 md:px-14 pb-16">
+        <div className="min-h-screen pt-20 sm:pt-24 px-4 sm:px-8 lg:px-14 pb-16">
             <div className="max-w-xl mx-auto">
                 {/* Header */}
-                <div className="flex items-center gap-4 mb-10">
+                <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-10">
                     <div className="h-14 w-14 rounded-full bg-primary text-primary-foreground font-semibold text-xl flex items-center justify-center shrink-0">
                         {user?.username.charAt(0).toUpperCase()}
                     </div>
@@ -88,7 +88,7 @@ export default function AccountSettingsPage() {
 
                 <div className="flex flex-col gap-5">
                     {/* Username */}
-                    <section className="glass rounded-3xl p-6">
+                    <section className="glass rounded-3xl p-4 sm:p-6">
                         <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-4">
                             Username
                         </h2>
@@ -105,7 +105,7 @@ export default function AccountSettingsPage() {
                             <button
                                 onClick={handleUsernameSubmit}
                                 disabled={usernameLoading || !username.trim() || username === user?.username}
-                                className="self-end bg-primary text-primary-foreground rounded-full px-5 py-2 text-sm font-medium hover:opacity-90 disabled:opacity-50 transition-opacity"
+                                className="sm:self-end bg-primary text-primary-foreground rounded-full px-5 py-2 text-sm font-medium hover:opacity-90 disabled:opacity-50 transition-opacity"
                             >
                                 {usernameLoading ? "Saving..." : "Save username"}
                             </button>
@@ -113,7 +113,7 @@ export default function AccountSettingsPage() {
                     </section>
 
                     {/* Password */}
-                    <section className="glass rounded-3xl p-6">
+                    <section className="glass rounded-3xl p-4 sm:p-6">
                         <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-4">
                             Change password
                         </h2>
@@ -162,7 +162,7 @@ export default function AccountSettingsPage() {
                             <button
                                 onClick={handlePasswordSubmit}
                                 disabled={passwordLoading || !currentPassword || !isPasswordValid(newPassword)}
-                                className="self-end bg-primary text-primary-foreground rounded-full px-5 py-2 text-sm font-medium hover:opacity-90 disabled:opacity-50 transition-opacity"
+                                className="sm:self-end bg-primary text-primary-foreground rounded-full px-5 py-2 text-sm font-medium hover:opacity-90 disabled:opacity-50 transition-opacity"
                             >
                                 {passwordLoading ? "Saving..." : "Update password"}
                             </button>
@@ -170,11 +170,11 @@ export default function AccountSettingsPage() {
                     </section>
 
                     {/* Email */}
-                    <section className="glass rounded-3xl p-6">
+                    <section className="glass rounded-3xl p-4 sm:p-6">
                         <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1">
                             Email address
                         </h2>
-                        <p className="text-sm text-muted-foreground mb-4">Current: {user?.email}</p>
+                        <p className="text-sm text-muted-foreground mb-4 break-all">Current: {user?.email}</p>
 
                         {emailRequested ? (
                             <p className="text-sm text-primary">
@@ -215,7 +215,7 @@ export default function AccountSettingsPage() {
                                 <button
                                     onClick={handleEmailSubmit}
                                     disabled={emailLoading || !newEmail.trim() || !emailCurrentPassword}
-                                    className="self-end bg-primary text-primary-foreground rounded-full px-5 py-2 text-sm font-medium hover:opacity-90 disabled:opacity-50 transition-opacity"
+                                    className="sm:self-end bg-primary text-primary-foreground rounded-full px-5 py-2 text-sm font-medium hover:opacity-90 disabled:opacity-50 transition-opacity"
                                 >
                                     {emailLoading ? "Sending..." : "Send confirmation link"}
                                 </button>

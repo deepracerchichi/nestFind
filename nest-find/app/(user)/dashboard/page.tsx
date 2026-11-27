@@ -46,22 +46,22 @@ export default function DashboardOverviewPage() {
     return (
         <div>
             {/* Hero */}
-            <div className="bg-background rounded-3xl p-8 flex items-center justify-between gap-6 flex-wrap mb-6 animate-fade-in">
-                <div className="flex items-center gap-4">
+            <div className="bg-background rounded-3xl p-5 sm:p-8 flex items-center justify-between gap-6 flex-wrap mb-6 animate-fade-in">
+                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                     <div className="h-14 w-14 rounded-full bg-primary text-primary-foreground font-semibold text-xl flex items-center justify-center shrink-0">
                         {user?.username.charAt(0).toUpperCase()}
                     </div>
-                    <div>
+                    <div className="min-w-0">
                         <p className="uppercase font-other text-xs tracking-wide text-muted-foreground mb-1">Your Dashboard</p>
-                        <h1 className="text-2xl md:text-3xl font-bold leading-tight">
+                        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold leading-tight wrap-anywhere">
                             Welcome back, <span className="text-primary glow-text">{user?.username}</span>
                         </h1>
-                        <p className="text-muted-foreground text-sm mt-1">{user?.email}</p>
+                        <p className="text-muted-foreground text-sm mt-1 break-all">{user?.email}</p>
                     </div>
                 </div>
                 <Link
                     href="/listings"
-                    className="bg-foreground text-background px-6 py-3 rounded-full text-sm font-medium hover:-translate-y-1 transition-transform"
+                    className="w-full sm:w-auto text-center bg-foreground text-background px-6 py-3 rounded-full text-sm font-medium hover:-translate-y-1 transition-transform"
                 >
                     Browse listings
                 </Link>
@@ -98,7 +98,7 @@ export default function DashboardOverviewPage() {
             </div>
 
             {loading ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
                     {[...Array(3)].map((_, i) => (
                         <div key={i} className="glass rounded-2xl overflow-hidden animate-pulse">
                             <div className="aspect-video bg-muted" />
@@ -119,7 +119,7 @@ export default function DashboardOverviewPage() {
                     </Link>
                 </div>
             ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
                     {savedListings.slice(0, 3).map((listing) => (
                         <ListingCard listing={listing} key={listing._id} />
                     ))}

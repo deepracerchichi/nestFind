@@ -132,7 +132,7 @@ export default function ListingForm({
 
     return (
         <form onSubmit={handleSubmit} className="font-other font-semibold text-md flex flex-col gap-5">
-            <section className="bg-background rounded-3xl p-6">
+            <section className="bg-background rounded-3xl p-4 sm:p-6">
                 <h2 className="text-md font-semibold uppercase tracking-wide text-muted-foreground mb-4">
                     Basic details
                 </h2>
@@ -165,7 +165,7 @@ export default function ListingForm({
                 </div>
             </section>
 
-            <section className="bg-background rounded-3xl p-6">
+            <section className="bg-background rounded-3xl p-4 sm:p-6">
                 <h2 className="text-md font-semibold uppercase tracking-wide text-muted-foreground mb-4">
                     Pricing
                 </h2>
@@ -193,7 +193,7 @@ export default function ListingForm({
                                 value={form.price}
                                 onChange={handleChange}
                                 required
-                                className="glass px-3 py-2.5 text-md w-full outline-none"
+                                className="glass px-3 py-2.5 text-md w-full min-w-0 outline-none"
                             />
                         </div>
                     </div>
@@ -214,7 +214,7 @@ export default function ListingForm({
                 </div>
             </section>
 
-            <section className="bg-background rounded-3xl p-6">
+            <section className="bg-background rounded-3xl p-4 sm:p-6">
                 <h2 className="text-md font-other font-semibold uppercase tracking-wide text-muted-foreground mb-4">
                     Property details
                 </h2>
@@ -254,7 +254,7 @@ export default function ListingForm({
                 </div>
             </section>
 
-            <section className="bg-background rounded-3xl p-6">
+            <section className="bg-background rounded-3xl p-4 sm:p-6">
                 <h2 className="text-md font-semibold uppercase tracking-wide text-muted-foreground mb-4">
                     Location
                 </h2>
@@ -300,7 +300,7 @@ export default function ListingForm({
                 </div>
             </section>
 
-            <section className="bg-background rounded-3xl p-6">
+            <section className="bg-background rounded-3xl p-4 sm:p-6">
                 <h2 className="text-md font-semibold uppercase tracking-wide text-muted-foreground mb-4">
                     Amenities
                 </h2>
@@ -312,7 +312,7 @@ export default function ListingForm({
                                 type="button"
                                 key={amenity}
                                 onClick={() => toggleAmenity(amenity)}
-                                className={`flex items-center gap-2 px-3.5 py-2.5 rounded-lg border text-md font-medium text-left transition-colors ${
+                                className={`flex items-center gap-2 px-3 sm:px-3.5 py-2.5 rounded-lg border text-md font-medium text-left transition-colors ${
                                     selected
                                         ? "border-primary bg-primary/10 text-primary"
                                         : "border-border hover:border-primary/50"
@@ -332,7 +332,7 @@ export default function ListingForm({
                 </div>
             </section>
 
-            <section className="bg-background rounded-3xl p-6">
+            <section className="bg-background rounded-3xl p-4 sm:p-6">
                 <h2 className="text-md font-semibold uppercase tracking-wide text-muted-foreground mb-4">
                     Proof of ownership <span className="normal-case font-normal text-muted-foreground/70">(optional)</span>
                 </h2>
@@ -354,13 +354,13 @@ export default function ListingForm({
                                 setVerificationDocumentFile(null);
                                 setExistingVerificationDocument(null);
                             }}
-                            className="absolute top-1 right-1 h-5 w-5 rounded-full bg-black/60 text-white flex items-center justify-center"
+                            className="absolute top-1 right-1 h-7 w-7 sm:h-5 sm:w-5 rounded-full bg-black/60 text-white flex items-center justify-center"
                         >
                             <X size={12} />
                         </button>
                     </div>
                 ) : (
-                    <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-border rounded-2xl py-8 text-sm text-muted-foreground cursor-pointer hover:border-primary hover:text-primary transition-colors">
+                    <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-border rounded-2xl px-4 py-8 text-center text-sm text-muted-foreground cursor-pointer hover:border-primary hover:text-primary transition-colors">
                         <ImagePlus size={22} />
                         Click to upload a document photo
                         <input
@@ -376,7 +376,7 @@ export default function ListingForm({
             </section>
 
 
-            <section className="bg-background rounded-3xl p-6">
+            <section className="bg-background rounded-3xl p-4 sm:p-6">
                 <h2 className="text-md font-semibold uppercase tracking-wide text-muted-foreground mb-4">
                     Photos
                 </h2>
@@ -386,7 +386,7 @@ export default function ListingForm({
                         e.preventDefault();
                         addFiles(e.dataTransfer.files);
                     }}
-                    className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-border rounded-2xl py-8 text-sm text-muted-foreground cursor-pointer hover:border-primary hover:text-primary transition-colors"
+                    className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-border rounded-2xl px-4 py-8 text-center text-sm text-muted-foreground cursor-pointer hover:border-primary hover:text-primary transition-colors"
                 >
                     <ImagePlus size={22} />
                     Click to upload, or drag and drop property photos
@@ -408,7 +408,7 @@ export default function ListingForm({
                                 <button
                                     type="button"
                                     onClick={() => removeExistingImage(url)}
-                                    className="absolute top-1 right-1 h-5 w-5 rounded-full bg-black/60 text-white flex items-center justify-center"
+                                    className="absolute top-1 right-1 h-7 w-7 sm:h-5 sm:w-5 rounded-full bg-black/60 text-white flex items-center justify-center"
                                 >
                                     <X size={12} />
                                 </button>
@@ -421,7 +421,7 @@ export default function ListingForm({
                                 <button
                                     type="button"
                                     onClick={() => removeFile(i)}
-                                    className="absolute top-1 right-1 h-5 w-5 rounded-full bg-black/60 text-white flex items-center justify-center"
+                                    className="absolute top-1 right-1 h-7 w-7 sm:h-5 sm:w-5 rounded-full bg-black/60 text-white flex items-center justify-center"
                                 >
                                     <X size={12} />
                                 </button>
@@ -431,7 +431,7 @@ export default function ListingForm({
                 )}
             </section>
 
-            <div className="flex justify-end gap-3">
+            <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
                 <button
                     type="button"
                     onClick={onCancel}
